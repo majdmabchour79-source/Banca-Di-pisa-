@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Banca di Pisa RP</title>
+
+<style>
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Arial,sans-serif;
+}
+
+body{
+background:#f4f4f4;
+}
+
+header{
+background:#002b5c;
+color:white;
+padding:20px;
+text-align:center;
+}
+
+nav{
+background:#001b3d;
+padding:15px;
+text-align:center;
+}
+
+nav a{
+color:white;
+text-decoration:none;
+margin:0 15px;
+font-weight:bold;
+}
+
+section{
+padding:30px;
+}
+
+.card{
+background:white;
+padding:20px;
+margin-bottom:20px;
+border-radius:10px;
+box-shadow:0 0 10px rgba(0,0,0,.1);
+}
+
+input{
+width:100%;
+padding:10px;
+margin-top:10px;
+margin-bottom:10px;
+}
+
+button{
+background:#002b5c;
+color:white;
+border:none;
+padding:10px 20px;
+cursor:pointer;
+border-radius:5px;
+}
+
+button:hover{
+background:#004ea3;
+}
+
+table{
+width:100%;
+border-collapse:collapse;
+margin-top:20px;
+}
+
+table th, table td{
+border:1px solid #ddd;
+padding:10px;
+text-align:center;
+}
+
+table th{
+background:#002b5c;
+color:white;
+}
+
+.hidden{
+display:none;
+}
+</style>
+</head>
+<body>
+
+<header>
+<h1>BANCA DI PISA RP</h1>
+<p>Sistema Bancario Roleplay</p>
+</header>
+
+<nav>
+<a href="#home">Home</a>
+<a href="#civili">Area Civili</a>
+<a href="#lavoratori">Area Lavoratori</a>
+</nav>
+
+<section id="home">
+<div class="card">
+<h2>Benvenuto</h2>
+<p>Gestisci il tuo conto RP, richiedi una carta e controlla le operazioni.</p>
+</div>
+</section>
+
+<section id="civili">
+
+<div class="card">
+<h2>Richiesta Bancomat RP</h2>
+
+<input type="text" id="nome" placeholder="Nome RP">
+<input type="text" id="roblox" placeholder="Nome Roblox">
+<input type="text" id="discord" placeholder="Nome Discord">
+<input type="text" id="telefono" placeholder="Telefono RP">
+
+<button onclick="richiediCarta()">
+Invia Richiesta
+</button>
+
+<p id="risultato"></p>
+
+</div>
+
+<div class="card">
+<h2>Conto Corrente</h2>
+<h3>Saldo: € <span id="saldo">25000</span></h3>
+</div>
+
+</section>
+
+<section id="lavoratori">
+
+<div class="card">
+<h2>Pannello Dipendenti</h2>
+
+<input type="number" id="importo" placeholder="Importo">
+
+<button onclick="aggiungiSoldi()">
+Aggiungi Soldi
+</button>
+
+<button onclick="rimuoviSoldi()">
+Rimuovi Soldi
+</button>
+
+</div>
+
+<div class="card">
+<h2>Storico Operazioni</h2>
+
+<table>
+<thead>
+<tr>
+<th>Data</th>
+<th>Operazione</th>
+<th>Importo</th>
+</tr>
+</thead>
+
+<tbody id="storico">
+<tr>
+<td>24/06/2026</td>
+<td>Deposito iniziale</td>
+<td>+25000€</td>
+</tr>
+</tbody>
+
+</table>
+
+</div>
+
+</section>
+
+<script>
+
+let saldo = 25000;
+
+function richiediCarta(){
+
+const nome = document.getElementById("nome").value;
+
+if(nome === ""){
+alert("Inserisci il nome RP");
+return;
+}
+
+const codice =
+Math.floor(1000 + Math.random()*9000);
+
+document.getElementById("risultato").innerHTML = `
+<br>
+✅ Richiesta inviata!
+
+<br><br>
+
+Numero Carta:
+5489 1234 5678 9012
+
+<br>
+
+PIN:
+${codice}
+
+<br>
+
+IBAN:
+IT60RP458721963
+`;
+
+}
+
+function aggiornaSaldo(){
+document.getElementById("saldo").innerText = saldo;
+}
+
+function aggiungiSoldi(){
+
+let valore =
+parseInt(document.getElementById("importo").value);
+
+if(!valore) return;
+
+saldo += valore;
+
+aggiornaSaldo();
+
+aggiungiStorico(
+"Accredito",
+"+" + valore + "€"
+);
+
+}
+
+function rimuoviSoldi(){
+
+let valore =
+parseInt(document.getElementById("importo").value);
+
+if(!valore) return;
+
+saldo -= valore;
+
+aggiornaSaldo();
+
+aggiungiStorico(
+"Addebito",
+"-" + valore + "€"
+);
+
+}
+
+function aggiungiStorico(tipo, importo){
+
+const tabella =
+document.getElementById("storico");
+
+const riga =
+document.createElement("tr");
+
+riga.innerHTML = `
+<td>${new Date().toLocaleDateString()}</td>
+<td>${tipo}</td>
+<td>${importo}</td>
+`;
+
+tabella.prepend(riga);
+
+}
+
+</script>
+
+</body>
+</html>
